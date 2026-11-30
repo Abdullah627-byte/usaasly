@@ -12,7 +12,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dist = path.resolve('dist');
+// Cloudflare's deploy step adds the @astrojs/cloudflare adapter and rebuilds; static files then land in dist/client/.
+const dist = ['dist/client', 'dist'].map((d) => path.resolve(d)).find((d) => fs.existsSync(path.join(d, 'sitemap.xml')));
+if (!dist) {
+  console.error('SEO checks failed: no sitemap.xml in dist/ or dist/client/. Run the build first.');
+  process.exit(1);
+}
 const pricingPages = JSON.parse(fs.readFileSync('src/data/pricing-pages.json', 'utf8'));
 const problems = [];
 const fail = (m) => problems.push(m);
