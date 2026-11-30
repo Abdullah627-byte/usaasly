@@ -34,6 +34,12 @@ export const EXTRA_RELATED: Readonly<Record<string, readonly string[]>> = {
 };
 
 /**
+ * SEO suites. They share the "Marketing" category with email and social media tools, which are not
+ * alternatives to them, so alternatives and related lists keep the two groups apart.
+ */
+export const SEO_TOOL_SLUGS: readonly string[] = ['semrush', 'ahrefs', 'moz', 'se-ranking', 'ubersuggest', 'mangools'];
+
+/**
  * Tools we are actively targeting for Google. Tool, alternatives and compare pages for every other tool stay live
  * but are noindex (and left out of the sitemap) until their pricing has been verified and they are added here.
  */

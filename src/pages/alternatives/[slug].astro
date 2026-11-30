@@ -5,7 +5,7 @@ import AlternativeCard from '../../components/AlternativeCard.astro';
 import CuratedAlternatives from '../../components/CuratedAlternatives.astro';
 import { getAlternativePage } from '../../lib/alternativePages';
 import { alternativesSlug, catalog, getAlternatives, priceText, toolPath, type CatalogTool } from '../../lib/catalog';
-import { isIndexedAlternatives } from '../../lib/catalog';
+import { isIndexedAlternatives, isRival } from '../../lib/catalog';
 import { absoluteUrl, breadcrumbSchema, faqSchema } from '../../lib/seo';
 import { SHOW_RATINGS } from '../../config/site';
 
@@ -30,7 +30,7 @@ const description = curated?.description ?? `Looking for ${tool.name} alternativ
   .join(', ')} and more by pricing, free plans and key strengths.`;
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const sameCount = alts.filter((t) => t.category === tool.category).length;
+const sameCount = alts.filter((t) => isRival(tool, t)).length;
 const rankedBy = SHOW_RATINGS ? 'our editorial rating' : 'category fit';
 const intro =
   sameCount === alts.length
