@@ -34,7 +34,7 @@
         "You run one small site and do not need 500 keywords tracked daily. $139 a month is a lot for that.",
         "You need several teammates in the account, because each extra user adds to the bill."
       ],
-      "cheaper": "Cheaper paid options we have verified: Ubersuggest from $12 a month ($6.67 billed annually), Mangools from $30.50 a month ($18.85 annually) and Moz Starter at $49 a month for one website. Free option: Google Search Console for your own site's search data."
+      "cheaper": "Cheaper paid options we have verified: Ubersuggest from $12 a month ($6.67 billed annually), Ahrefs Starter at $29 a month, Mangools from $30.50 a month ($18.85 annually) and Moz Starter at $49 a month for one website. Free options: Ahrefs Free for your own verified sites, and Google Search Console for your own search data."
     },
     "links": { "compare": ["ahrefs", "moz", "se-ranking"], "related": ["ahrefs", "moz", "ubersuggest"] },
     "faqs": [
@@ -433,5 +433,118 @@
       { "q": "What are the limits on the Standard plan?", "a": "Standard includes 3 workflows, 250 automation actions and 250 integration actions per month, timeline and Gantt views, calendar view, guest access and 1,000 API calls per day." }
     ],
     "unverified": ["Per-seat prices at team sizes other than 10.", "The non-promotional yearly price for Standard and Pro."]
-  }
+  },
+ "se-ranking": {
+  "title": "SE Ranking Pricing 2026: $103.20 to $223.20 per month",
+  "description": "SE Ranking costs $129 or $279 a month, or $103.20 and $223.20 billed annually. Plan limits, add-ons, free trial terms and cheaper options.",
+  "h1": "SE Ranking pricing (2026)",
+  "answer": [
+   "SE Ranking (also written Seranking) costs $129 per month on the Core plan and $279 per month on Growth. Paying annually lowers that to $103.20 and $223.20 per month.",
+   "There is no free plan, but there is a 14-day free trial with no credit card. Enterprise is custom pricing, not public."
+  ],
+  "cost": {
+   "intro": "SE Ranking plans are flat prices that include a set number of manager seats: 1 on Core and 3 on Growth. Team sizes beyond the included seats are not priced because the page does not list a seat price.",
+   "rows": [
+    {
+     "label": "Core",
+     "per_user": false,
+     "monthly": 129,
+     "annual": 103.2,
+     "users": [
+      1
+     ]
+    },
+    {
+     "label": "Growth",
+     "per_user": false,
+     "monthly": 279,
+     "annual": 223.2,
+     "users": [
+      1,
+      3
+     ]
+    }
+   ],
+   "extras": [
+    "Annual billing is paid upfront. Core comes to $1,238.40 a year against $1,548 paying monthly, and Growth to $2,678.40 against $3,348.",
+    "Agency Pack (white-label reporting, 30 client seats): $69 per month, on annual billing only.",
+    "API add-on: from $45 per month on annual billing.",
+    "AI Visibility add-on: from $71 per month, billed annually or monthly."
+   ]
+  },
+  "hidden": [
+   {
+    "t": "Seats are limited",
+    "d": "Core has 1 manager seat and Growth has 3. The page says you can buy extra seats but does not show the price."
+   },
+   {
+    "t": "The lower number needs annual billing",
+    "d": "$103.20 and $223.20 are the annual rates, charged upfront. Month to month the plans are $129 and $279."
+   },
+   {
+    "t": "Some features start at Growth",
+    "d": "Historical data across the project lifetime, guest links and page change monitoring are listed under Growth, not Core."
+   },
+   {
+    "t": "White label is an extra",
+    "d": "Client-facing white-label reporting is part of the Agency Pack, which costs $69 a month more and needs annual billing."
+   },
+   {
+    "t": "Payments are non-refundable",
+    "d": "You can cancel anytime, but the pricing FAQ says payments are not refunded unless the service was not delivered as promised or a promotion says otherwise."
+   }
+  ],
+  "verdict": {
+   "worth": "Worth a look if you track many keywords or several sites: Core includes 10 projects and 2,000 keywords tracked daily for $129 a month, while the Semrush SEO plan lists 5 websites and 500 keywords for $139.",
+   "skip": [
+    "You need a free plan. SE Ranking only offers a 14-day trial.",
+    "You run one small site and track a few hundred keywords. Cheaper tools cover that.",
+    "Several people need their own login on a small budget. Core has a single manager seat."
+   ],
+   "cheaper": "Cheaper options we have verified: Ubersuggest from $12 a month ($6.67 billed annually), Ahrefs Starter at $29 a month, Mangools from $30.50 a month ($18.85 annually) and Moz Starter at $49 a month for one website. Ahrefs Free and Google Search Console cost nothing for your own sites."
+  },
+  "links": {
+   "compare": [
+    "semrush",
+    "ahrefs",
+    "moz"
+   ],
+   "related": [
+    "semrush",
+    "mangools",
+    "ubersuggest"
+   ]
+  },
+  "faqs": [
+   {
+    "q": "How much does SE Ranking cost per month?",
+    "a": "Core is $129 and Growth is $279 per month when billed monthly. Billed annually, they work out to $103.20 and $223.20 per month. Enterprise is custom pricing."
+   },
+   {
+    "q": "Is SE Ranking free?",
+    "a": "No. The pricing page shows no free plan. It offers a free 14-day trial with no credit card required."
+   },
+   {
+    "q": "What is included in the SE Ranking free trial?",
+    "a": "The trial lasts 14 days and includes up to 10 projects, 750 tracked keywords per day, 20 AI prompts per day and AI competitive research for up to 3 domains."
+   },
+   {
+    "q": "Is SE Ranking cheaper if I pay annually?",
+    "a": "Yes, by 20%. Core drops from $129 to $103.20 per month and Growth from $279 to $223.20. The annual amount is billed upfront."
+   },
+   {
+    "q": "How many users does SE Ranking include?",
+    "a": "Core includes 1 manager seat and Growth includes 3. Extra seats can be bought, but the pricing page does not list their price."
+   },
+   {
+    "q": "Can I cancel SE Ranking at any time?",
+    "a": "Yes, the pricing FAQ says you can cancel anytime. It also says payments are non-refundable, with limited exceptions."
+   }
+  ],
+  "unverified": [
+   "The price of an extra seat.",
+   "Enterprise pricing (sales only).",
+   "Prices of extra limits such as additional tracked keywords."
+  ]
+ }
 }

@@ -1,6 +1,6 @@
 # Pricing data (single source of truth for the page rewrites)
 
-- Date checked: 2026-11-16
+- Date checked: 2026-11-16 (SEO tools re-checked 2026-11-30, see the note at the end)
 - Method: each vendor's official pricing page was opened in Chrome and the monthly/annual toggle was clicked where one exists. Prices are USD, before tax.
 - Region check: the first pass ran from Pakistan. On 2026-11-16 every price below was re-read through a US connection (the debug Chrome showed IP location Ashburn, Virginia, US). Result: Semrush, HubSpot, Asana, Trello, Salesforce, Figma, Canva and monday.com were identical to the first pass. **Pipedrive was different**: the Pakistan view showed discounted regional prices (annual 14/24/49/69, monthly 19/34/64/89). The US view, used below, is annual 14/39/59/79 and monthly 24/49/79/99. This matches the 13 Nov manual check already in tools.json.
 - Rule used: if a number was not on the page, it is written as "unverified" or "custom pricing, not public". Nothing here is estimated.
@@ -312,3 +312,11 @@ Second pass on 2026-11-16 closed these: Semrush 7-day trial, Salesforce 30-day t
 2. SE Ranking extra-seat price.
 3. Mangools currency code (only "$" shown), extra-seat price and free-account limits.
 4. Ahrefs and Ubersuggest: no free plan shown on the pricing pages (not claimed either way beyond that).
+
+## Re-check of the SEO tools, 2026-11-30
+
+- Semrush, Ahrefs, Moz, SE Ranking, Ubersuggest and Mangools pricing pages were opened again (built-in browser, not through a US connection). Base prices matched the 2026-11-16 US reading.
+- Ahrefs: Starter ($29/mo, no annual price shown) and Ahrefs Free are on the pricing page and were missing from the first pass. Free limits from https://ahrefs.com/free: unlimited verified websites, 5,000 crawl credits per month per project, 1,000 backlinks and keywords visible, 1M web analytics events, 1 AI Content Helper doc per month.
+- SE Ranking: trial is 14 days, no card, up to 10 projects, 750 tracked keywords per day, 20 AI prompts per day, 3 domains of AI competitive research. AI Visibility add-on from $71/mo.
+- Ubersuggest: monthly and yearly views now show 250 (Individual) and 1,000 (Enterprise) monthly credits.
+- Time-limited Black Friday offers were running (SE Ranking: extra 20% off annual until Dec 4; Ubersuggest: 25% off lifetime). They are not used as prices.

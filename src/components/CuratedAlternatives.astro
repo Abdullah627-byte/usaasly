@@ -1,0 +1,135 @@
+---
+/**
+ * Hand-written "Best X alternatives" page (content in src/data/alternative-pages.json).
+ * Every price comes from the tool's `plans` in tools.json, so there is one place to update.
+ */
+import { comparePath, getCatalogTool, money, toolPath, type CatalogTool } from '../lib/catalog';
+import type { AlternativePageData } from '../lib/alternativePages';
+
+interface Props {
+  tool: CatalogTool;
+  page: AlternativePageData;
+}
+const { tool, page } = Astro.props;
+
+function plan(t: CatalogTool, name: string) {
+  const p = (t.plans ?? []).find((x) => x.name === name);
+  if (!p || typeof p.monthly !== 'number') throw new Error(`alternative-pages.json: ${t.slug} has no priced plan "${name}"`);
+  return p;
+}
+const priceText = (t: CatalogTool, name: string) => {
+  const p = plan(t, name);
+  return `${money(p.monthly as number)}/mo${typeof p.yearly === 'number' ? ` (${money(p.yearly)} billed annually)` : ''}`;
+};
+/** Cheapest paid monthly price and its plan name. */
+const entry = (t: CatalogTool) =>
+  (t.plans ?? [])
+    .filter((p) => typeof p.monthly === 'number' && (p.monthly as number) > 0)
+    .sort((a, b) => (a.monthly as number) - (b.monthly as number))[0];
+
+const picks = page.picks.map((p) => {
+  const t = getCatalogTool(p.slug);
+  if (!t) throw new Error(`alternative-pages.json: unknown tool ${p.slug}`);
+  return { ...p, tool: t, entry: entry(t) };
+});
+const rows = [{ tool, ...page.base, entry: entry(tool) }, ...picks];
+
+const checked = tool.last_verified
+  ? new Date(`${tool.last_verified}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  : null;
+const card = 'rounded-3xl border border-slate-200 bg-white p-5 sm:p-6';
+const h2 = 'text-xl font-semibold text-slate-900';
+const link = 'font-medium text-indigo-700 hover:underline';
+---
+
+<header>
+  <p class="text-sm font-medium text-indigo-700">{tool.category}</p>
+  <h1 class="text-3xl font-bold tracking-tight text-slate-900">{page.h1}</h1>
+  <div class="mt-3 max-w-3xl space-y-2 text-lg text-slate-700">
+    {page.answer.map((line) => <p>{line}</p>)}
+  </div>
+  {checked && <p class="mt-3 text-sm text-slate-600">Prices checked {checked} on each vendor's pricing page, in USD before tax.</p>}
+</header>
+
+<section aria-labelledby="table-title" class={`mt-6 ${card}`}>
+  <h2 id="table-title" class={h2}>{tool.name} vs its alternatives at a glance</h2>
+  <div class="mt-4 overflow-x-auto">
+    <table class="w-full min-w-[46rem] text-left text-sm">
+      <thead>
+        <tr class="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-600">
+          <th scope="col" class="py-2 pr-3 font-semibold">Tool</th>
+          <th scope="col" class="py-2 pr-3 font-semibold">Cheapest paid</th>
+          <th scope="col" class="py-2 pr-3 font-semibold">Full plan compared</th>
+          <th scope="col" class="py-2 pr-3 font-semibold">Sites</th>
+          <th scope="col" class="py-2 pr-3 font-semibold">Keywords</th>
+          <th scope="col" class="py-2 font-semibold">Free option</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr class="border-b border-slate-100 align-top">
+              <th scope="row" class="py-2.5 pr-3 font-medium">
+                <a href={toolPath(r.tool)} class={link}>{r.tool.name}</a>
+              </th>
+              <td class="py-2.5 pr-3">{r.entry.name}: {money(r.entry.monthly as number)}/mo</td>
+              <td class="py-2.5 pr-3">{r.plan}: {priceText(r.tool, r.plan)}</td>
+              <td class="py-2.5 pr-3">{r.sites}</td>
+              <td class="py-2.5 pr-3">{r.keywords}</td>
+              <td class="py-2.5">{r.free}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs text-slate-600">Vendors count projects and keywords differently, so check the limit you care about before you switch.</p>
+</section>
+
+<ol class="mt-6 space-y-4" aria-label={`${tool.name} alternatives`}>
+  {
+    picks.map((p, i) => (
+      <li class={card}>
+        <div class="flex items-start gap-3">
+          <img src={p.tool.logo} alt={`${p.tool.name} logo`} width="48" height="48" loading="lazy" class="size-12 shrink-0 rounded-xl" />
+          <div class="min-w-0">
+            <h2 class={h2}>{i + 1}. {p.tool.name}</h2>
+            <p class="text-sm text-slate-600">{p.best}. {p.plan}: {priceText(p.tool, p.plan)}</p>
+          </div>
+        </div>
+        <h3 class="mt-4 text-sm font-semibold text-slate-900">Choose {p.tool.name} if</h3>
+        <ul class="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
+          {p.choose.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700"><strong>Watch out:</strong> {p.watch}</p>
+        <p class="mt-3 flex flex-wrap gap-x-5">
+          <a href={toolPath(p.tool)} class={`flex min-h-11 items-center text-sm ${link}`}>{p.tool.name} pricing details</a>
+          <a href={comparePath(tool, p.tool)} class={`flex min-h-11 items-center text-sm ${link}`}>{tool.name} vs {p.tool.name}</a>
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<section aria-labelledby="stay-title" class={`mt-6 ${card}`}>
+  <h2 id="stay-title" class={h2}>When to stay with {tool.name}</h2>
+  <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+    {page.stay.map((s) => <li>{s}</li>)}
+  </ul>
+  <p class="mt-3 text-sm"><a href={toolPath(tool)} class={link}>{tool.name} pricing and limits</a></p>
+</section>
+
+<section aria-labelledby="faq-title" class={`mt-6 ${card}`}>
+  <h2 id="faq-title" class={h2}>{tool.name} alternatives: common questions</h2>
+  <div class="mt-4 space-y-5">
+    {
+      page.faqs.map((f) => (
+        <div>
+          <h3 class="text-base font-semibold text-slate-900">{f.q}</h3>
+          <p class="mt-1 text-sm leading-relaxed text-slate-700">{f.a}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="mt-5 text-sm text-slate-600">See our <a href="/methodology/" class={link}>methodology</a> for how we check prices.</p>
+</section>

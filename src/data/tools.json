@@ -1966,7 +1966,7 @@
         "best_for": "Larger organizations and agencies"
       }
     ],
-    "last_verified": "2026-11-16"
+    "last_verified": "2026-11-30"
   },
   {
     "id": 46,
@@ -2105,27 +2105,45 @@
     "logo": "/logos/ahrefs.svg",
     "category": "Marketing",
     "best_for_usecase": "SEO research, backlink analysis, rank tracking and AI-search visibility for small businesses, freelancers and in-house teams",
-    "starting_price": 107.5,
+    "starting_price": 29,
     "price_per_user": false,
-    "hidden_limits": "Every plan includes 1 user. Extra users cost $40 per month each on Lite (up to 2 more), $60 on Standard (up to 5 more) and $80 on Advanced (up to 10 more). Lite keeps 6 months of historical data and tracks 750 keywords. Annual billing saves up to 17%.",
-    "has_free_tier": false,
+    "hidden_limits": "Ahrefs Free is limited, and its Site Explorer and Site Audit cover your own verified sites. Starter is $29 a month. Lite, Standard and Advanced include 1 user; extra users cost $40 per month each on Lite (up to 2 more), $60 on Standard (up to 5 more) and $80 on Advanced (up to 10 more). Lite keeps 6 months of historical data and tracks 750 keywords.",
+    "has_free_tier": true,
     "is_open_source": false,
     "rating": 0,
     "ai_model": "Not listed on the pricing page",
     "pros": [
-      "API and MCP access on every plan",
-      "Unlimited verified projects on all plans",
-      "Annual billing saves up to 17%"
+      "Free account for your own verified sites, no credit card",
+      "Starter plan at $29 a month",
+      "API and MCP access on Lite and above"
     ],
     "cons": [
-      "Only 1 user included; extra users cost $40 to $80 a month each",
-      "No free plan on the pricing page",
+      "Lite, Standard and Advanced include only 1 user; extra users cost $40 to $80 a month each",
+      "Big jump from the $29 Starter plan to Lite at $129 a month",
       "Lite keeps only 6 months of historical data"
     ],
     "website_url": "https://ahrefs.com",
     "pricing_url": "https://ahrefs.com/pricing",
-    "last_verified": "2026-11-16",
+    "last_verified": "2026-11-30",
     "plans": [
+      {
+        "name": "Ahrefs Free",
+        "audience": "individual",
+        "per_user": false,
+        "monthly": 0,
+        "yearly": 0,
+        "limits": "Unlimited verified websites, 5,000 crawl credits per month per project, 1,000 backlinks and keywords visible at once",
+        "best_for": "Checking your own sites"
+      },
+      {
+        "name": "Starter",
+        "audience": "individual",
+        "per_user": false,
+        "monthly": 29,
+        "note": "No annual price is shown for Starter.",
+        "limits": "Extended access to Site Explorer, Site Audit and Keywords Explorer",
+        "best_for": "Light research on a small budget"
+      },
       {
         "name": "Lite",
         "audience": "individual",
@@ -2192,7 +2210,7 @@
     ],
     "website_url": "https://moz.com",
     "pricing_url": "https://moz.com/products/pro/pricing",
-    "last_verified": "2026-11-16",
+    "last_verified": "2026-11-30",
     "plans": [
       {
         "name": "Free Moz Community account",
@@ -2274,7 +2292,7 @@
     ],
     "website_url": "https://seranking.com",
     "pricing_url": "https://seranking.com/subscription.html",
-    "last_verified": "2026-11-16",
+    "last_verified": "2026-11-30",
     "plans": [
       {
         "name": "Core",
@@ -2330,7 +2348,7 @@
     ],
     "website_url": "https://ubersuggest.com",
     "pricing_url": "https://ubersuggest.com/en/pricing",
-    "last_verified": "2026-11-16",
+    "last_verified": "2026-11-30",
     "plans": [
       {
         "name": "Individual",
@@ -2339,7 +2357,7 @@
         "monthly": 12,
         "yearly": 6.67,
         "note": "$80 billed annually, or $120 one-time lifetime.",
-        "limits": "1 user, 1 project, 125 tracked keywords per project, 150 searches per day, 200 monthly credits",
+        "limits": "1 user, 1 project, 125 tracked keywords per project, 150 searches per day, 250 monthly credits",
         "best_for": "Solopreneurs growing one website"
       },
       {
@@ -2359,7 +2377,7 @@
         "monthly": 40,
         "yearly": 22.58,
         "note": "$271 billed annually, or $400 one-time lifetime.",
-        "limits": "5 users, 15 projects, 300 tracked keywords per project, 900 searches per day, 700 monthly credits",
+        "limits": "5 users, 15 projects, 300 tracked keywords per project, 900 searches per day, 1,000 monthly credits",
         "best_for": "Large businesses and agencies"
       },
       {
@@ -2397,7 +2415,7 @@
     ],
     "website_url": "https://mangools.com",
     "pricing_url": "https://mangools.com/plans-and-pricing",
-    "last_verified": "2026-11-16",
+    "last_verified": "2026-11-30",
     "plans": [
       {
         "name": "Free account",
