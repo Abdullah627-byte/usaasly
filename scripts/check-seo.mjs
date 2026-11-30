@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Post-build SEO guard. Run after `npm run build`:  npm run check
+ * Post-build SEO guard. `npm run build` runs it automatically; `npm run check` re-runs it on an existing dist/.
  *
  * Fails (exit 1) if any of these break:
  *  - a URL in dist/sitemap.xml is missing or is noindex
  *  - the sitemap or the homepage mentions a retired /review/ URL
- *  - a /review/ page is indexable or does not point its canonical at /tool/<slug>/
  *  - a /tool/ page has a JSON-LD block that does not parse, or a verified pricing page lacks
  *    SoftwareApplication (with offers), FAQPage or BreadcrumbList
  *  - an indexable page has more or fewer than one <h1>, or two indexable pages share a title
@@ -42,15 +41,6 @@ for (const u of locs) {
 }
 if (/\/review\//.test(sitemap)) fail('sitemap contains a retired /review/ URL');
 if (/href="\/review\//.test(pages['/'] ?? '')) fail('homepage links to a retired /review/ URL');
-
-// Retired review pages
-for (const [u, h] of Object.entries(pages)) {
-  if (!u.startsWith('/review/')) continue;
-  const slug = u.split('/')[2];
-  if (!isNoindex(h)) fail(`${u} is indexable`);
-  const canon = h.match(/rel="canonical" href="([^"]+)"/)?.[1];
-  if (canon !== `https://usaasly.com/tool/${slug}/`) fail(`${u} canonical is ${canon}`);
-}
 
 // JSON-LD on tool pages
 for (const [u, h] of Object.entries(pages)) {

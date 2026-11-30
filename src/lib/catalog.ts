@@ -35,6 +35,14 @@ export function isIndexedTool(t: Pick<CatalogTool, 'slug'>): boolean {
 }
 
 /**
+ * Internal-link rule: a page about an indexed tool only suggests other indexed tools and their compare pages,
+ * so crawl budget and link equity stay on pages we want in Google. Pages about other tools may link anywhere.
+ */
+export function isLinkable(from: Pick<CatalogTool, 'slug'>, to: Pick<CatalogTool, 'slug'>): boolean {
+  return !isIndexedTool(from) || isIndexedTool(to);
+}
+
+/**
  * Whether the "Best X alternatives" page should be indexed: X must be an indexed tool and have enough
  * same-category rivals (or be explicitly exempt). Thin pages stay live but noindex and out of the sitemap.
  */

@@ -1,5 +1,5 @@
 ---
-import { alternativesPath, comparePath, getTopCompetitors, hasAiModel, money, type CatalogTool } from '../lib/catalog';
+import { alternativesPath, comparePath, getTopCompetitors, hasAiModel, isLinkable, money, type CatalogTool } from '../lib/catalog';
 
 interface Props {
   tool: CatalogTool;
@@ -35,7 +35,9 @@ if (saving) {
   billing = `We have only verified the monthly prices for ${tool.name}. Check the vendor's pricing page to see whether a yearly option exists for your plan and region.`;
 }
 
-const competitors = getTopCompetitors(tool, 3);
+const competitors = getTopCompetitors(tool, Infinity)
+  .filter((c) => isLinkable(tool, c))
+  .slice(0, 3);
 const cons = tool.cons.slice(0, 3);
 
 const faqs: { q: string; a: string }[] = [
