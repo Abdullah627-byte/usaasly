@@ -16,3 +16,7 @@
 
 /og-default.png
   Cache-Control: public, max-age=86400
+
+# Keep the workers.dev copies (production and previews) out of search results.
+https://:host.stackcompare0.workers.dev/*
+  X-Robots-Tag: noindex

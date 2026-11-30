@@ -1,0 +1,14 @@
+{
+  // Static site only: no Worker script and no Astro adapter. Having this file stops `wrangler deploy`
+  // from auto-configuring the project (adding @astrojs/cloudflare and rebuilding) on every deploy.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "usaasly",
+  "compatibility_date": "2026-11-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html, with status 404, for unknown URLs.
+    "not_found_handling": "404-page"
+  }
+}
