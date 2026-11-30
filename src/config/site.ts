@@ -18,6 +18,22 @@ export const MIN_SAME_CATEGORY_RIVALS = 3;
 export const ALTERNATIVES_INDEX_EXEMPT: readonly string[] = ['make', 'semrush'];
 
 /**
+ * Extra "Related tools" links shown on a tool page (key), for real-world pairings across categories.
+ * Slack and Grammarly have no indexed same-category rival, so without these only the homepage links to them.
+ */
+export const EXTRA_RELATED: Readonly<Record<string, readonly string[]>> = {
+  asana: ['slack'],
+  clickup: ['slack'],
+  'monday-com': ['slack'],
+  trello: ['slack'],
+  chatgpt: ['grammarly'],
+  claude: ['grammarly'],
+  notion: ['grammarly', 'slack'],
+  slack: ['asana', 'notion', 'clickup'],
+  grammarly: ['chatgpt', 'claude', 'notion'],
+};
+
+/**
  * Tools we are actively targeting for Google. Tool, alternatives and compare pages for every other tool stay live
  * but are noindex (and left out of the sitemap) until their pricing has been verified and they are added here.
  */

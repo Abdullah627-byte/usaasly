@@ -8,7 +8,6 @@ import { absoluteUrl } from '../lib/seo';
  *   - static pages, /tool/<slug>/
  *   - /compare/<a>-vs-<b>/      (categoryPairs: same-category, one URL per pair)
  *   - /alternatives/best-<slug>-alternatives/   (only where the tool has enough same-category rivals, see isIndexedAlternatives)
- *   - /review/<slug>/ is retired: it 301-redirects to the tool page and is not listed.
  *
  * <lastmod> is only written when we have a real date: the pricing "last verified" date of the tool(s) on the page.
  * Pages without one get no <lastmod> rather than a made-up date.

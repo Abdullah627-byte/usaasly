@@ -1,5 +1,5 @@
 ---
-import { comparePath, priceLabel, toolPath, type CatalogTool } from '../lib/catalog';
+import { comparePath, isLinkable, priceLabel, toolPath, type CatalogTool } from '../lib/catalog';
 import { SHOW_RATINGS } from '../config/site';
 
 interface Props {
@@ -50,7 +50,7 @@ const sameCategory = t.category === base.category;
       Visit {t.name}<span class="sr-only"> (opens in a new tab)</span> ↗
     </a>
     {
-      sameCategory && (
+      sameCategory && isLinkable(base, t) && (
         <a href={comparePath(base, t)} class="flex min-h-11 items-center text-sm font-medium text-indigo-700 hover:underline">
           {base.name} vs {t.name}
         </a>

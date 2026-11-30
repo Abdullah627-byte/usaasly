@@ -1,5 +1,5 @@
 ---
-import { alternativesPath, catalog, comparePath, getCatalogTool, toolPath, type CatalogTool } from '../lib/catalog';
+import { alternativesPath, catalog, comparePath, getCatalogTool, isLinkable, toolPath, type CatalogTool } from '../lib/catalog';
 import type { PricingPageData } from '../lib/pricingPages';
 
 interface Props {
@@ -8,7 +8,8 @@ interface Props {
 }
 const { tool, page } = Astro.props;
 
-const compareWith = page.links.compare.map((s) => getCatalogTool(s)).filter((t): t is CatalogTool => Boolean(t));
+const compareWith = page.links.compare.map((s) => getCatalogTool(s)).filter((t): t is CatalogTool => Boolean(t))
+  .filter((t) => isLinkable(tool, t));
 ---
 
 <section aria-labelledby="worth-it" class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">

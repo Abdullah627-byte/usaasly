@@ -8,12 +8,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-seo.mjs",
-    "astro": "astro",
-    "prices": "python3 scripts/update_prices.py",
-    "content": "python3 scripts/generate_content.py"
+    "astro": "astro"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

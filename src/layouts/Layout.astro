@@ -14,15 +14,13 @@ interface Props {
   schema?: Record<string, unknown>[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
-  /** Constrain the main column (used by the long-form pSEO pages). */
+  /** Constrain the main column (used by the long-form text pages). */
   narrow?: boolean;
   /** Page-specific social image path (1200x630); defaults to the site-wide image. */
   ogImagePath?: string;
-  /** Point the canonical URL at a different page (used by retired pages that now redirect elsewhere). */
-  canonicalPath?: string;
 }
 
-const { title, description, path, schema = [], noindex = false, ogType = 'website', narrow = false, ogImagePath = '/og-default.png', canonicalPath } = Astro.props;
+const { title, description, path, schema = [], noindex = false, ogType = 'website', narrow = false, ogImagePath = '/og-default.png' } = Astro.props;
 
 // Append " | Usaasly" only when it keeps the title at or under 60 characters (Google's rough
 // snippet cutoff). A page whose own title already reaches that length is left without the
@@ -30,7 +28,7 @@ const { title, description, path, schema = [], noindex = false, ogType = 'websit
 const withSuffix = `${title} | ${SITE_NAME}`;
 const fullTitle = title.includes(SITE_NAME) ? title : withSuffix.length <= 60 ? withSuffix : title;
 const desc = truncate(description);
-const canonical = absoluteUrl(canonicalPath ?? path);
+const canonical = absoluteUrl(path);
 const ogImage = absoluteUrl(ogImagePath);
 
 const siteSchema: Record<string, unknown>[] = [

@@ -19,7 +19,7 @@ import {
   toolPath,
   type CatalogTool,
 } from '../../lib/catalog';
-import { isIndexedTool } from '../../lib/catalog';
+import { isIndexedTool, isLinkable } from '../../lib/catalog';
 import { breadcrumbSchema } from '../../lib/seo';
 import { getPricingPage, pricingSchema } from '../../lib/pricingPages';
 import PricingHero from '../../components/PricingHero.astro';
@@ -29,7 +29,7 @@ import HiddenCosts from '../../components/HiddenCosts.astro';
 import PricingVerdict from '../../components/PricingVerdict.astro';
 import PricingFaq from '../../components/PricingFaq.astro';
 import PricingSource from '../../components/PricingSource.astro';
-import { REVIEWS_ENABLED, CONTACT_EMAIL } from '../../config/site';
+import { REVIEWS_ENABLED, CONTACT_EMAIL, EXTRA_RELATED } from '../../config/site';
 
 export const getStaticPaths = (() => {
   return catalog.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -48,12 +48,19 @@ const pp = getPricingPage(tool.slug);
 const relatedFromData = (pp?.links.related ?? [])
   .map((s) => catalog.find((t) => t.slug === s))
   .filter((t): t is CatalogTool => Boolean(t));
-const alternatives = pp
-  ? relatedFromData.slice(0, 3)
-  : catalog.filter((t) => t.category === tool.category && t.slug !== tool.slug).slice(0, 3);
+const related = (pp ? relatedFromData : catalog.filter((t) => t.category === tool.category && t.slug !== tool.slug))
+  .filter((t) => isLinkable(tool, t))
+  .slice(0, 3);
+/** Hand-picked cross-category links (see EXTRA_RELATED) so tools without indexed rivals are not near-orphans. */
+const extra = (EXTRA_RELATED[tool.slug] ?? [])
+  .map((s) => catalog.find((t) => t.slug === s))
+  .filter((t): t is CatalogTool => Boolean(t) && !related.includes(t as CatalogTool));
+const alternatives = [...related, ...extra];
 /** Top same-category rivals; each one has a generated `/compare/<a>-vs-<b>/` page. */
 // Up to 8 so every same-category compare page is linked from both of its tool pages (no orphans).
-const competitors = getTopCompetitors(tool, 8);
+const competitors = getTopCompetitors(tool, Infinity)
+  .filter((c) => isLinkable(tool, c))
+  .slice(0, 8);
 
 const title = pp?.title ?? `${tool.name} Pricing & Hidden Limits (${year})`;
 const description =
@@ -107,7 +114,7 @@ const schema = pp ? [...pricingSchema(tool, pp, path), breadcrumb] : [softwareSc
       {
         alternatives.length > 0 && (
           <section class="rounded-3xl border border-slate-200 bg-white p-5" aria-labelledby="alts">
-            <h2 id="alts" class="text-base font-semibold text-slate-900">{pp ? 'Related tools' : `Alternatives in ${tool.category}`}</h2>
+            <h2 id="alts" class="text-base font-semibold text-slate-900">{pp || extra.length > 0 ? 'Related tools' : `Alternatives in ${tool.category}`}</h2>
             <ul class="mt-2">
               {alternatives.map((a) => (
                 <li>

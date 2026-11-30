@@ -13,7 +13,7 @@ import {
   toolPath,
   type CatalogPair,
 } from '../../lib/catalog';
-import { isIndexedTool } from '../../lib/catalog';
+import { isIndexedTool, isLinkable } from '../../lib/catalog';
 import { absoluteUrl, breadcrumbSchema } from '../../lib/seo';
 import { SHOW_RATINGS } from '../../config/site';
 
@@ -50,8 +50,14 @@ const quickTake = [
 ].join(' ');
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const moreA = getTopCompetitors(a, 4).filter((t) => t.slug !== b.slug).slice(0, 3);
-const moreB = getTopCompetitors(b, 4).filter((t) => t.slug !== a.slug).slice(0, 3);
+const indexed = isIndexedTool(a) && isIndexedTool(b);
+/** Up to 3 more comparisons for one side of the pair; an indexed page only suggests indexed ones. */
+const more = (tool: typeof a, other: typeof a) =>
+  getTopCompetitors(tool, Infinity)
+    .filter((t) => t.slug !== other.slug && (!indexed || isLinkable(tool, t)))
+    .slice(0, 3);
+const moreA = more(a, b);
+const moreB = more(b, a);
 const linkClass = 'flex min-h-11 items-center text-sm font-medium text-indigo-700 hover:underline';
 
 const schema: Record<string, unknown>[] = [
@@ -80,7 +86,7 @@ const schema: Record<string, unknown>[] = [
 ];
 ---
 
-<Layout {title} {description} {path} {schema} noindex={!(isIndexedTool(a) && isIndexedTool(b))}>
+<Layout {title} {description} {path} {schema} noindex={!indexed}>
   <nav class="mb-4 text-sm text-slate-600" aria-label="Breadcrumb">
     <ol class="flex flex-wrap items-center">
       <li><a href="/" class="flex min-h-11 min-w-11 items-center justify-center hover:underline">Home</a></li>
