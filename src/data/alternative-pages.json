@@ -1,0 +1,110 @@
+{
+  "semrush": {
+    "title": "Best Semrush Alternatives 2026: 5 Tools From $6.67/mo",
+    "description": "5 Semrush alternatives and competitors with checked prices: Ahrefs, SE Ranking, Moz, Mangools and Ubersuggest. Limits, free options and fit.",
+    "h1": "Best Semrush alternatives and competitors (2026)",
+    "answer": [
+      "The five Semrush alternatives we have checked are Ahrefs, SE Ranking, Moz, Mangools and Ubersuggest. All are SEO tools with a paid plan below the $139 per month Semrush SEO plan.",
+      "Cheapest paid: Ubersuggest at $12 a month ($6.67 billed annually). Many daily keywords near the Semrush price: SE Ranking Core, 2,000 for $129 a month. Free for your own sites: Ahrefs Free."
+    ],
+    "base": {
+      "plan": "SEO",
+      "sites": "5 websites",
+      "keywords": "500 tracked daily",
+      "free": "Free plan: 1 demo project, 10 reports a day"
+    },
+    "picks": [
+      {
+        "slug": "ahrefs",
+        "plan": "Lite",
+        "sites": "5 non-verified projects",
+        "keywords": "750 tracked",
+        "free": "Ahrefs Free for verified sites",
+        "best": "Backlink and competitor research",
+        "choose": [
+          "You want a free account for your own sites or a $29 Starter plan before committing.",
+          "Backlink and competitor research is the main job. Lite includes API and MCP access."
+        ],
+        "watch": "Lite includes 1 user and 6 months of history. Extra users are $40 a month each, up to 2."
+      },
+      {
+        "slug": "se-ranking",
+        "plan": "Core",
+        "sites": "10 projects",
+        "keywords": "2,000 tracked daily",
+        "free": "14-day trial, no card",
+        "best": "Rank tracking across many projects",
+        "choose": [
+          "You track many keywords: four times the daily keywords of the Semrush SEO plan.",
+          "You manage several sites: 10 projects against 5."
+        ],
+        "watch": "No free plan, 1 manager seat on Core, and white-label reporting is a $69 a month add-on."
+      },
+      {
+        "slug": "moz",
+        "plan": "Standard",
+        "sites": "3 tracked sites",
+        "keywords": "300 tracked per month",
+        "free": "Free Moz Community account",
+        "best": "Small businesses with one to three sites",
+        "choose": [
+          "You manage one site and the $49 Starter plan is enough.",
+          "You want a small-business plan with SEO and AI-search tracking together."
+        ],
+        "watch": "Standard lists 300 tracked keywords, fewer than the Semrush SEO plan, and extra seat prices are not listed."
+      },
+      {
+        "slug": "mangools",
+        "plan": "Basic",
+        "sites": "Not listed",
+        "keywords": "200 tracked, weekly updates",
+        "free": "Free account (limits not listed)",
+        "best": "Keyword research on a budget",
+        "choose": [
+          "Keyword research and SERP checks are most of what you do.",
+          "You want a low price with a 48-hour money-back guarantee."
+        ],
+        "watch": "Rank updates are weekly below the Agency plan, and Basic has no extra seats."
+      },
+      {
+        "slug": "ubersuggest",
+        "plan": "Individual",
+        "sites": "1 project",
+        "keywords": "125 tracked per project",
+        "free": "7-day trial on monthly plans",
+        "best": "The lowest price",
+        "choose": [
+          "You run one website and want the smallest bill.",
+          "You would rather pay once: a lifetime option is offered."
+        ],
+        "watch": "One user and one project on Individual. Lifetime purchases are non-refundable."
+      }
+    ],
+    "stay": [
+      "You use competitor research, position tracking and site audit together and your team already works in Semrush.",
+      "You need 15 websites with historical data and content optimization, which Semrush lists on Pro+ at $299 a month. Compare that with SE Ranking Growth ($279, 30 projects) before deciding."
+    ],
+    "faqs": [
+      {
+        "q": "What is the best alternative to Semrush?",
+        "a": "It depends on the job. Ahrefs suits backlink and competitor research, SE Ranking suits daily rank tracking across many projects, and Ubersuggest is the cheapest at $12 a month."
+      },
+      {
+        "q": "Is there a free Semrush alternative?",
+        "a": "Ahrefs Free gives limited, permanent access with no credit card, including site data for your own verified sites. Moz and Mangools offer free accounts with limits, and Google Search Console is free for your own search data."
+      },
+      {
+        "q": "Which Semrush alternative is cheapest?",
+        "a": "Ubersuggest Individual, at $12 a month or $6.67 a month billed annually ($80 a year). Ahrefs Starter is $29 a month and Mangools Basic is $30.50 a month."
+      },
+      {
+        "q": "Is Ahrefs cheaper than Semrush?",
+        "a": "At the entry level, yes: Ahrefs Starter is $29 and Lite is $129 a month, against $139 for the Semrush SEO plan. Billed annually, Lite is $107.50 and Semrush SEO is $117.33."
+      },
+      {
+        "q": "Does Semrush itself have a free plan?",
+        "a": "Yes. It is limited to 1 demo project and 10 reports per day."
+      }
+    ]
+  }
+}
