@@ -19,7 +19,7 @@ import {
   toolPath,
   type CatalogTool,
 } from '../../lib/catalog';
-import { isIndexedTool, isLinkable } from '../../lib/catalog';
+import { isIndexedTool, isLinkable, isRival } from '../../lib/catalog';
 import { breadcrumbSchema } from '../../lib/seo';
 import { getPricingPage, pricingSchema } from '../../lib/pricingPages';
 import PricingHero from '../../components/PricingHero.astro';
@@ -48,7 +48,7 @@ const pp = getPricingPage(tool.slug);
 const relatedFromData = (pp?.links.related ?? [])
   .map((s) => catalog.find((t) => t.slug === s))
   .filter((t): t is CatalogTool => Boolean(t));
-const related = (pp ? relatedFromData : catalog.filter((t) => t.category === tool.category && t.slug !== tool.slug))
+const related = (pp ? relatedFromData : catalog.filter((t) => isRival(tool, t) && t.slug !== tool.slug))
   .filter((t) => isLinkable(tool, t))
   .slice(0, 3);
 /** Hand-picked cross-category links (see EXTRA_RELATED) so tools without indexed rivals are not near-orphans. */

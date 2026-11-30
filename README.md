@@ -27,9 +27,9 @@ npm run dev      # http://localhost:4321
 npm run build    # builds dist/ and fails if the SEO checks fail
 ```
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers Builds)
 
-Build command: `npm run build`; output dir: `dist`; env `NODE_VERSION=22`. Pushes to `main` deploy automatically.
+Build command: `npm run build`; deploy command: `npx wrangler deploy` (settings in `wrangler.jsonc`); env `NODE_VERSION=22`. Pushes to `main` deploy automatically. Other branches upload a preview version.
 
 There is no scheduled rebuild. Titles that include the current year are set at build time, so deploy once at the start of a new year.
 

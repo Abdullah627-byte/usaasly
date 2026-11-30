@@ -2,7 +2,7 @@ import raw from '../data/tools.json';
 import { money } from '../scripts/util';
 import type { CatalogTool, ToolLite } from '../scripts/types';
 import { absoluteUrl } from './seo';
-import { ALTERNATIVES_INDEX_EXEMPT, INDEXED_TOOL_SLUGS, MIN_SAME_CATEGORY_RIVALS } from '../config/site';
+import { ALTERNATIVES_INDEX_EXEMPT, INDEXED_TOOL_SLUGS, MIN_SAME_CATEGORY_RIVALS, SEO_TOOL_SLUGS } from '../config/site';
 
 export { money };
 export type { CatalogTool, ToolLite };
@@ -42,6 +42,11 @@ export function isLinkable(from: Pick<CatalogTool, 'slug'>, to: Pick<CatalogTool
   return !isIndexedTool(from) || isIndexedTool(to);
 }
 
+/** True when two tools are direct rivals: same category, and both SEO suites or neither. */
+export function isRival(a: Pick<CatalogTool, 'slug' | 'category'>, b: Pick<CatalogTool, 'slug' | 'category'>): boolean {
+  return a.category === b.category && SEO_TOOL_SLUGS.includes(a.slug) === SEO_TOOL_SLUGS.includes(b.slug);
+}
+
 /**
  * Whether the "Best X alternatives" page should be indexed: X must be an indexed tool and have enough
  * same-category rivals (or be explicitly exempt). Thin pages stay live but noindex and out of the sitemap.
@@ -49,7 +54,7 @@ export function isLinkable(from: Pick<CatalogTool, 'slug'>, to: Pick<CatalogTool
 export function isIndexedAlternatives(t: Pick<CatalogTool, 'slug' | 'category'>): boolean {
   if (!isIndexedTool(t)) return false;
   if (ALTERNATIVES_INDEX_EXEMPT.includes(t.slug)) return true;
-  const rivals = catalog.filter((x) => x.category === t.category && x.slug !== t.slug).length;
+  const rivals = catalog.filter((x) => isRival(t, x) && x.slug !== t.slug).length;
   return rivals >= MIN_SAME_CATEGORY_RIVALS;
 }
 
@@ -124,10 +129,10 @@ export function categoryPairs(): CatalogPair[] {
   return pairs;
 }
 
-/** Same-category tools, best rated first (ties broken by name for stable output). */
+/** Direct rivals, best rated first (ties broken by name for stable output). */
 export function getTopCompetitors(tool: CatalogTool, limit = 4): CatalogTool[] {
   return catalog
-    .filter((t) => t.category === tool.category && t.slug !== tool.slug)
+    .filter((t) => isRival(tool, t) && t.slug !== tool.slug)
     .sort((x, y) => y.rating - x.rating || x.name.localeCompare(y.name))
     .slice(0, limit);
 }
@@ -150,14 +155,14 @@ const RELATED_CATEGORIES: Record<string, string[]> = {
 };
 
 /**
- * Top alternatives for a tool: same category first, then related categories,
- * then everything else; best rated first inside each group.
+ * Top alternatives for a tool: direct rivals first, then related categories,
+ * then everything else; best rated first inside each group. An SEO suite only lists other SEO suites.
  */
 export function getAlternatives(tool: CatalogTool, limit = 6): CatalogTool[] {
   const related = RELATED_CATEGORIES[tool.category] ?? [];
-  const rank = (t: CatalogTool) => (t.category === tool.category ? 0 : related.includes(t.category) ? 1 : 2);
+  const rank = (t: CatalogTool) => (isRival(tool, t) ? 0 : related.includes(t.category) ? 1 : 2);
   return catalog
-    .filter((t) => t.slug !== tool.slug)
+    .filter((t) => t.slug !== tool.slug && (!SEO_TOOL_SLUGS.includes(tool.slug) || isRival(tool, t)))
     .sort((x, y) => rank(x) - rank(y) || y.rating - x.rating || x.name.localeCompare(y.name))
     .slice(0, limit);
 }
